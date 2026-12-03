@@ -107,9 +107,7 @@ class Config:
     # Optional Meta Graph API Credentials
     META_PAGE_ID: str = os.getenv("META_PAGE_ID", "")
     META_IG_USER_ID: str = os.getenv("META_IG_USER_ID", "")
-    META_THREADS_USER_ID: str = os.getenv("META_THREADS_USER_ID", "")
     META_SYSTEM_USER_TOKEN: str = os.getenv("META_SYSTEM_USER_TOKEN", "")
-    META_THREADS_ACCESS_TOKEN: str = os.getenv("META_THREADS_ACCESS_TOKEN", "")
 
     # Rebrickable API v3 Credentials
     REBRICKABLE_API_KEY: str = os.getenv("REBRICKABLE_API_KEY", "")

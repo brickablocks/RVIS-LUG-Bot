@@ -3,7 +3,6 @@ from typing import List, Optional
 
 PLATFORM_LIMITS = {
     "bluesky": 300,
-    "threads": 500,
     "instagram": 2200,
     "facebook": 63206,
     "wordpress": 100000
@@ -11,7 +10,6 @@ PLATFORM_LIMITS = {
 
 PLATFORM_MAX_IMAGES = {
     "bluesky": 4,
-    "threads": 10,
     "instagram": 10,
     "facebook": 10,
     "wordpress": 100

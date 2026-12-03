@@ -25,7 +25,7 @@ RVIS-LUG-Bot is modular by design. Only a **Discord Bot Token** is strictly requ
 | **Google Calendar (ICS)** | Optional | `!syncevents` Discord Scheduled Event sync & newsletter calendar | Public or secret `.ics` URL (`GOOGLE_CALENDAR_ICS_URL`) |
 | **WordPress (REST API)** | Optional | Permanent image hosting, `!website` digests, blog newsletters | `WP_SITE_URL`, `WP_USERNAME`, `WP_APP_PASSWORD`, `WP_NEWS_CATEGORY_ID` |
 | **Bluesky (AT Protocol)** | Optional | Social queue cross-posting to Bluesky | `BLUESKY_HANDLE`, `BLUESKY_APP_PASSWORD` |
-| **Meta Graph API** | Optional | Social queue cross-posting to Facebook, Instagram, Threads | `META_PAGE_ID`, `META_IG_USER_ID`, `META_THREADS_USER_ID`, access tokens |
+| **Meta Graph API** | Optional | Social queue cross-posting to Facebook & Instagram | `META_PAGE_ID`, `META_IG_USER_ID`, `META_SYSTEM_USER_TOKEN` |
 | **Sender.net** (`sender.net`) | Optional | `/newsletter` HTML email campaign dispatch | `SENDER_API_KEY`, `SENDER_FROM_NAME`, `SENDER_FROM_EMAIL` |
 | **Make.com Webhook** | Optional | Custom webhook automation on approved social posts | `MAKE_WEBHOOK_URL` + `ENABLE_MAKE_WEBHOOK=true` |
 

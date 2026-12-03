@@ -21,7 +21,7 @@ def log_integration_status():
         ("Google Calendar ICS", bool(Config.GOOGLE_CALENDAR_ICS_URL), "GOOGLE_CALENDAR_ICS_URL"),
         ("WordPress Publishing", bool(Config.WP_SITE_URL and Config.WP_USERNAME and Config.WP_APP_PASSWORD), "WP_SITE_URL/WP_USERNAME/WP_APP_PASSWORD"),
         ("Bluesky Publishing", bool(Config.BLUESKY_HANDLE and Config.BLUESKY_APP_PASSWORD), "BLUESKY_HANDLE/BLUESKY_APP_PASSWORD"),
-        ("Meta Graph Publishing", bool(Config.META_SYSTEM_USER_TOKEN or Config.META_THREADS_ACCESS_TOKEN), "META_*"),
+        ("Meta Graph Publishing", bool(Config.META_SYSTEM_USER_TOKEN), "META_SYSTEM_USER_TOKEN"),
         ("Sender.net Email", bool(Config.SENDER_API_KEY), "SENDER_API_KEY"),
         ("Make.com Webhook", bool(Config.MAKE_WEBHOOK_URL or Config.MAKE_WEBHOOK_TEXT_URL or Config.MAKE_WEBHOOK_MEDIA_URL), "MAKE_WEBHOOK_*"),
     ]

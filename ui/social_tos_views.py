@@ -7,7 +7,7 @@ logger = logging.getLogger("RVIS_SocialTOSViews")
 
 DISCLOSURE_TEXT = (
     f"Images or links shared in the {Config.LUG_NAME} Showcase & Deals channels may be featured on "
-    f"{Config.LUG_NAME}'s official website and social media feeds (Instagram, Facebook, Threads, Bluesky).\n\n"
+    f"{Config.LUG_NAME}'s official website and social media feeds (Instagram, Facebook, Bluesky).\n\n"
     "When shared, your Discord username will receive attribution for the MOC or deal alert.\n\n"
     "If you consent to your MOC photos or deal posts being shared outside Discord, please confirm here and try posting your content again."
 )

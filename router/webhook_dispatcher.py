@@ -73,8 +73,7 @@ class WebhookDispatcher:
                     },
                     "formatted_text": {
                         "facebook": formatted_content,
-                        "instagram": formatted_content,
-                        "threads": formatted_content
+                        "instagram": formatted_content
                     },
                     "media": {
                         "photo_count": len(img_urls),
@@ -86,8 +85,7 @@ class WebhookDispatcher:
                     },
                     "target_platforms": {
                         "facebook": True,
-                        "instagram": True,
-                        "threads": True
+                        "instagram": True
                     }
                 }
             case "reaction_add":
