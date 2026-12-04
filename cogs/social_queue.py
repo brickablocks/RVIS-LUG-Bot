@@ -50,7 +50,7 @@ class EditCaptionModal(discord.ui.Modal, title="Edit Draft Content"):
     summary_input = discord.ui.TextInput(
         label="Custom Summary (Optional)",
         style=discord.TextStyle.paragraph,
-        placeholder="Enter concise summary for Bluesky, Threads & WordPress...",
+        placeholder="Enter concise summary for Bluesky & WordPress...",
         required=False,
         max_length=300
     )
@@ -78,7 +78,7 @@ class EditSummaryModal(discord.ui.Modal, title="Edit Summary / SEO Excerpt"):
     summary_input = discord.ui.TextInput(
         label="Summary / SEO Excerpt (Under 250 Chars)",
         style=discord.TextStyle.paragraph,
-        placeholder="Enter concise summary for Bluesky, Threads & WordPress SEO...",
+        placeholder="Enter concise summary for Bluesky & WordPress SEO...",
         required=False,
         max_length=300
     )
@@ -177,7 +177,6 @@ class NewPostControlView(discord.ui.View):
             "bluesky": True,
             "facebook": True,
             "instagram": True if self.image_url else False,
-            "threads": True,
             "wordpress": True
         }
         self.message: Optional[discord.Message] = None
@@ -264,7 +263,6 @@ class NewPostControlView(discord.ui.View):
             discord.SelectOption(label="Bluesky", value="bluesky", description="Post to Bluesky AT Protocol"),
             discord.SelectOption(label="Facebook", value="facebook", description="Post to Facebook Page via Make.com"),
             discord.SelectOption(label="Instagram", value="instagram", description="Post to Instagram via Make.com"),
-            discord.SelectOption(label="Threads", value="threads", description="Post to Threads via Make.com"),
             discord.SelectOption(label="WordPress Digest", value="wordpress", description="Queue for WordPress digest")
         ]
     )
@@ -461,15 +459,13 @@ class PeerReviewApprovalView(discord.ui.View):
             if bs_success:
                 published_services.append("Bluesky")
 
-        # 3. Meta Platforms (Facebook, Instagram, Threads) via Make.com Webhook
+        # 3. Meta Platforms (Facebook, Instagram) via Make.com Webhook
         fb_enabled = destinations.get("facebook", False)
         ig_enabled = destinations.get("instagram", False)
-        th_enabled = destinations.get("threads", False)
 
-        if fb_enabled or ig_enabled or th_enabled:
+        if fb_enabled or ig_enabled:
             fb_text = format_social_post(title, caption, hashtags, "facebook", approved_summary, prefer_summary=False)
             ig_text = format_social_post(title, caption, hashtags, "instagram", approved_summary, prefer_summary=False)
-            th_text = format_social_post(title, caption, hashtags, "threads", approved_summary, prefer_summary=bool(approved_summary))
 
             fb_imgs = get_platform_images(image_urls, "facebook")
             meta_images = list(fb_imgs)
@@ -492,8 +488,7 @@ class PeerReviewApprovalView(discord.ui.View):
                 },
                 "formatted_text": {
                     "facebook": fb_text,
-                    "instagram": ig_text,
-                    "threads": th_text
+                    "instagram": ig_text
                 },
                 "media": {
                     "photo_count": len(meta_images),
@@ -505,8 +500,7 @@ class PeerReviewApprovalView(discord.ui.View):
                 },
                 "target_platforms": {
                     "facebook": fb_enabled,
-                    "instagram": ig_enabled,
-                    "threads": th_enabled
+                    "instagram": ig_enabled
                 }
             }
 
@@ -514,7 +508,7 @@ class PeerReviewApprovalView(discord.ui.View):
             meta_success = await MetaPublisher.publish_via_make_webhook(meta_payload, target_url=target_webhook_url)
 
             if meta_success:
-                published_services.append("Meta Platforms (Facebook, Instagram, Threads)")
+                published_services.append("Meta Platforms (Facebook, Instagram)")
             else:
                 meta_webhook_failed = True
 

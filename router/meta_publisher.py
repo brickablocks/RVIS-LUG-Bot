@@ -10,7 +10,7 @@ from config import Config
 logger = logging.getLogger("RVIS_MetaPublisher")
 
 class MetaPublisher:
-    """Handles direct automated posting to Facebook Page, Instagram Business, and Meta Threads APIs."""
+    """Handles direct automated posting to Facebook Page and Instagram Business APIs."""
 
     _dispatch_lock: Optional[asyncio.Lock] = None
     _last_dispatch_time: float = 0.0
@@ -229,114 +229,6 @@ class MetaPublisher:
                         return False
         except Exception as e:
             logger.error(f"Error publishing to Instagram: {e}")
-            return False
-
-    @classmethod
-    async def publish_threads(cls, caption: str, image_url: Optional[Any] = None) -> bool:
-        """Publishes thread post or multi-photo Carousel (up to 4 photos) to Meta Threads API."""
-        threads_token = Config.META_THREADS_ACCESS_TOKEN
-        threads_id = Config.META_THREADS_USER_ID or "me"
-
-        if not threads_token:
-            logger.info("ℹ️ Meta Threads credentials not configured in .env (requires META_THREADS_ACCESS_TOKEN); skipping Threads publish.")
-            return False
-
-        urls = []
-        if isinstance(image_url, list):
-            urls = [u for u in image_url if isinstance(u, str) and u][:4]
-        elif isinstance(image_url, str) and image_url:
-            urls = [image_url]
-
-        base_url = "https://graph.threads.net/v1.0"
-        try:
-            async with aiohttp.ClientSession() as session:
-                creation_id = None
-
-                if len(urls) > 1:
-                    children_ids = []
-                    for img_u in urls:
-                        item_url = f"{base_url}/{threads_id}/threads"
-                        item_payload = {
-                            "media_type": "IMAGE",
-                            "image_url": img_u,
-                            "is_carousel_item": "true",
-                            "access_token": threads_token
-                        }
-                        async with session.post(item_url, data=item_payload, timeout=20) as resp:
-                            if resp.status == 200:
-                                item_data = await resp.json()
-                                item_id = item_data.get("id")
-                                if item_id:
-                                    children_ids.append(item_id)
-                            else:
-                                err = await resp.text()
-                                if "Cannot parse access token" in err or "code\":190" in err:
-                                    logger.warning("Threads API Notice: META_THREADS_ACCESS_TOKEN is invalid or lacks Threads API authorization in Meta Developer Portal.")
-                                    return False
-                                logger.error(f"Threads Carousel Item Creation Error (HTTP {resp.status}): {err}")
-                                return False
-
-                    if children_ids:
-                        create_url = f"{base_url}/{threads_id}/threads"
-                        create_payload = {
-                            "media_type": "CAROUSEL",
-                            "text": caption[:490],
-                            "children": ",".join(children_ids),
-                            "access_token": threads_token
-                        }
-                        async with session.post(create_url, data=create_payload, timeout=20) as resp:
-                            if resp.status == 200:
-                                data = await resp.json()
-                                creation_id = data.get("id")
-                            else:
-                                err = await resp.text()
-                                logger.warning(f"Threads Carousel Container Error (HTTP {resp.status}): {err}")
-                                return False
-                    else:
-                        return False
-                else:
-                    create_url = f"{base_url}/{threads_id}/threads"
-                    create_payload: Dict[str, Any] = {
-                        "text": caption[:490],
-                        "access_token": threads_token
-                    }
-                    if len(urls) == 1:
-                        create_payload["media_type"] = "IMAGE"
-                        create_payload["image_url"] = urls[0]
-                    else:
-                        create_payload["media_type"] = "TEXT"
-
-                    async with session.post(create_url, data=create_payload, timeout=20) as resp:
-                        if resp.status == 200:
-                            data = await resp.json()
-                            creation_id = data.get("id")
-                        else:
-                            err = await resp.text()
-                            if "Cannot parse access token" in err or "code\":190" in err:
-                                logger.warning("Threads API Notice: META_THREADS_ACCESS_TOKEN is invalid or lacks Threads API authorization in Meta Developer Portal.")
-                                return False
-                            logger.warning(f"Threads Container Creation Error (HTTP {resp.status}): {err}")
-                            return False
-
-                if creation_id:
-                    publish_url = f"{base_url}/{threads_id}/threads_publish"
-                    publish_payload = {
-                        "creation_id": creation_id,
-                        "access_token": threads_token
-                    }
-                    async with session.post(publish_url, data=publish_payload, timeout=20) as pub_resp:
-                        if pub_resp.status == 200:
-                            pub_data = await pub_resp.json()
-                            logger.info(f"Successfully published post to Meta Threads: {pub_data.get('id')}")
-                            return True
-                        else:
-                            err = await pub_resp.text()
-                            logger.error(f"Threads Media Publish Error (HTTP {pub_resp.status}): {err}")
-                            return False
-
-                return False
-        except Exception as e:
-            logger.error(f"Error publishing to Meta Threads: {e}")
             return False
 
     @classmethod
