@@ -207,16 +207,15 @@ class NewPostControlView(discord.ui.View):
             embed.add_field(name="Attached Link", value=self.link_url, inline=False)
 
         if self.approved_summary:
-            embed.add_field(name="AI Summary / SEO Excerpt", value=f"*{self.approved_summary}*", inline=False)
+            embed.add_field(name="Summary / SEO Excerpt", value=f"*{self.approved_summary}*", inline=False)
 
         # Character and grapheme counters
         full_text = f"{self.title}\n\n{self.caption}\n\n{self.hashtags}".strip()
         bs_graphemes = count_graphemes(full_text)
-        threads_len = len(full_text)
 
-        counter_info = f"Threads: **{threads_len}/500** chars | Bluesky: **{bs_graphemes}/300** graphemes"
-        if threads_len > 500 or bs_graphemes > 300:
-            counter_info += " (AI summary triggered on submit)"
+        counter_info = f"Bluesky: **{bs_graphemes}/300** graphemes"
+        if bs_graphemes > 300:
+            counter_info += " (Exceeds 300 graphemes; add a shorter summary)"
         embed.add_field(name="Platform Counters & Validation", value=counter_info, inline=False)
 
         footer_text = f"Drafted by {self.creator.display_name} | Pending Review"
