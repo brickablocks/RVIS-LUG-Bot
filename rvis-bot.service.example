@@ -1,0 +1,15 @@
+[Unit]
+Description=RVIS LUG Discord Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=your_linux_user
+WorkingDirectory=/home/your_linux_user/RVIS-LUG-Bot
+ExecStart=/home/your_linux_user/RVIS-LUG-Bot/.venv/bin/python /home/your_linux_user/RVIS-LUG-Bot/main.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

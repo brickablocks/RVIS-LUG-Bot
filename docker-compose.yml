@@ -1,0 +1,10 @@
+services:
+  rvis-bot:
+    build: .
+    container_name: rvis-lug-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./bot_data.db:/app/bot_data.db
+      - ./build_challenges.json:/app/build_challenges.json:ro
